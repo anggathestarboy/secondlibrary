@@ -22,8 +22,8 @@
 
 {{-- Buku Cards --}}
 <section class="py-16 px-6 bg-gray-100">
-  <h2 class="text-center text-2xl font-semibold mb-10">Featured Books</h2>
-  <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8">
+  {{-- <h2 class="text-center text-2xl font-semibold mb-10">Featured Books</h2> --}}
+ 
     @forelse ($books as $book)
       <div class="bg-gray-100 rounded-lg shadow-md p-4 flex items-start">
         <!-- Gambar Buku -->
@@ -57,8 +57,8 @@
             <form method="POST" action="{{ route('borrow.book', $book->book_id) }}"
                   onsubmit="return confirm('Are you sure you want to borrow this book?')">
               @csrf
-              <button type="submit"
-                class="mt-4 w-full bg-blue-600 text-white px-4 py-2 rounded text-sm hover:bg-blue-700 transition flex items-center justify-center gap-2">
+              <button style="background-color: pink" type="submit"
+                class="mt-4 w-full bg-pink-900 text-white px-4 py-2 rounded text-sm hover:bg-blue-700 transition flex items-center justify-center gap-2">
                 <span>📖</span> Borrow
               </button>
             </form>
@@ -68,7 +68,7 @@
     @empty
       <p class="col-span-full text-center text-gray-500 text-lg py-10">No books found.</p>
     @endforelse
-  </div>
+
 </section>
 
 {{-- Toggle Script --}}

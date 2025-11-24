@@ -21,13 +21,7 @@
                 </div>
   
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-
-  {{-- Total Penulis --}}
-    <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-        <p class="text-sm text-gray-500">Authors</p>
-        <h2 class="text-3xl font-semibold text-gray-800">{{ $totalAuthors }}</h2>
-    </div>
+             
 
     {{-- Total Buku --}}
     <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">

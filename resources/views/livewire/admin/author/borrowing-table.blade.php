@@ -8,6 +8,12 @@
             </div>
         @endif
 
+        @if(session('error'))
+            <div class="bg-red-100 text-red-800 px-6 py-4 rounded-lg mb-6 shadow-md">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <div class="overflow-x-auto">
             <input
                 type="search"
@@ -27,7 +33,7 @@
                         <th class="px-4 py-3">Borrow date</th>
                         <th class="px-4 py-3">Fine</th>
                         <th class="px-4 py-3">Notes</th>
-                        <th class="px-4 py-3">Action</th>
+                        <th class="px-4 py-3">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="bg-white divide-y divide-gray-100">
@@ -37,7 +43,7 @@
                             <td class="px-4 py-3">
                                 <ul class="list-disc list-inside">
                                     @foreach($borrowing->details as $detail)
-                                        {{ $detail->book->book_name ?? '-' }}
+                                        <li>{{ $detail->book->book_name ?? '-' }}</li>
                                     @endforeach
                                 </ul>
                             </td>
@@ -50,24 +56,47 @@
                             <td class="px-4 py-3">
                                 <form method="POST" action="{{ route('admin.borrowings.update', $borrowing->borrowing_id) }}" class="flex flex-col gap-2">
                                     @csrf
+                                    @method("PUT")
                                     <input type="number" step="0.01" name="borrowing_fine" value="{{ $borrowing->borrowing_fine }}" class="w-24 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition">
                             </td>
                             <td class="px-4 py-3">
                                     <textarea name="borrowing_notes" class="w-72 h-20 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition">{{ $borrowing->borrowing_notes }}</textarea>
                             </td>
                             <td class="px-4 py-3">
-                                <div class="flex items-center gap-2">
+                                <div class="flex flex-col gap-2">
+                                    <!-- Tombol Lihat Detail -->
                                     <button type="button"
                                         wire:click="showDetails('{{ $borrowing->borrowing_id }}')" 
                                         class="min-w-[110px] bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-800 transition font-medium">
                                         Lihat Detail
                                     </button>
+                                    
+                                    <!-- Tombol Simpan Perubahan -->
                                     <button type="submit"
                                         class="min-w-[110px] bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-800 focus:outline-none focus:ring-1 focus:ring-blue-500 transition font-medium">
                                         Simpan
                                     </button>
+                                    
+                                  
                                 </div>
                                 </form>
+                                  <!-- Tombol Pengembalian Buku -->
+                                    @if(!$borrowing->borrowing_isreturned)
+                                        <form method="POST" action="{{ route('user.borrowings.return', $borrowing->borrowing_id) }}" 
+                                              onsubmit="return confirm('Are you sure you want to mark this book as returned?')">
+                                            @csrf
+                                          
+                                            <button type="submit"
+                                                class="min-w-[110px] w-full bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition font-medium">
+                                                📖 Return Book
+                                            </button>
+                                        </form>
+                                    @else
+                                        <button disabled
+                                            class="min-w-[110px] w-full bg-gray-400 text-white px-4 py-2 rounded-md cursor-not-allowed font-medium">
+                                            Already Returned
+                                        </button>
+                                    @endif
                             </td>
                         </tr>
                     @empty
@@ -128,4 +157,3 @@
         </div>
     @endif
 </div>
-

@@ -83,7 +83,6 @@ Route::middleware(CheckAuthMiddleware::class)->group(function () {
     Route::post('/student/book/{book}', [BorrowingController::class, 'borrowBook'])->name('borrow.book');
 
     Route::get('/student/borrowing', [UserBorrowingController::class, 'index'])->name('user.borrowings');
-    Route::post('/student/{borrowing}/return', [UserBorrowingController::class, 'markReturned'])->name('user.borrowings.return');
 
     Route::get('/profile/{id}/student', [UserProfileController::class, 'edit'])->name('profile.student');
 Route::patch('/profile/{id}/studentupdate', [UserProfileController::class, 'update'])->name('student.profile.update');
@@ -141,7 +140,7 @@ Route::middleware(CheckAuthMiddleware::class)->group(function () {
 
 Route::controller(\App\Http\Controllers\Admin\BorrowingController::class)->group(function () {
     Route::get('/borrowing', 'index')->name('admin.borrowings.index');
-    Route::post('/borrowing/{id}/update', 'update')->name('admin.borrowings.update');
+    Route::put('/borrowing/{id}/update', 'update')->name('admin.borrowings.update');
 });
 
 Route::controller(BookController::class)->group(function () {
@@ -189,4 +188,5 @@ Route::controller(BookController::class)->group(function () {
 
 
 
+    Route::post('/admin/{borrowing}/return', [UserBorrowingController::class, 'markReturned'])->name('user.borrowings.return');
 

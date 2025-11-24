@@ -24,8 +24,7 @@
   {{-- Table --}}
   <main class="max-w-7xl mx-auto px-6 py-10">
     <div class="mb-6">
-      <h2 class="text-3xl font-semibold text-gray-800">📖 Riwayat Peminjaman</h2>
-      <p class="text-gray-500 text-sm mt-1">Berikut daftar peminjaman buku Anda.</p>
+    
     </div>
 
     <div class="bg-white shadow rounded-lg overflow-x-auto border">
@@ -34,11 +33,11 @@
           <tr>
             <th class="px-6 py-3">#</th>
             <th class="px-6 py-3">Nama</th>
-            <th class="px-6 py-3">Buku yang Dipinjam</th>
+            <th class="px-6 py-3">Buku</th>
             <th class="px-6 py-3">Catatan</th>
             <th class="px-6 py-3">Denda</th>
             <th class="px-6 py-3">Status</th>
-            <th class="px-6 py-3">Aksi</th>
+          
           </tr>
         </thead>
         <tbody class="text-sm divide-y divide-gray-100">
@@ -55,7 +54,7 @@
                   @endforeach
                 
               </td>
-              <td class="px-6 py-4 text-gray-600">
+              <td class="px-6 py-4 text-pink-600">
                 {{ $borrowing->borrowing_notes ?? '-' }}
               </td>
               <td class="px-6 py-4 text-gray-700">
@@ -67,26 +66,12 @@
                     ✔️ Dikembalikan
                   </span>
                 @else
-                  <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700">
+                  <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-pink-100 text-yellow-700">
                     ⏳ Dipinjam
                   </span>
                 @endif
               </td>
-              <td class="px-6 py-4">
-                @if (!$borrowing->borrowing_isreturned)
-                  <form method="POST"
-                        action="{{ route('user.borrowings.return', $borrowing->borrowing_id) }}"
-                        onsubmit="return confirm('Apakah kamu yakin ingin menandai peminjaman ini sebagai selesai?')">
-                    @csrf
-                    <button type="submit"
-                            class="inline-block px-4 py-1.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition">
-                      Tandai Selesai
-                    </button>
-                  </form>
-                @else
-                  <span class="text-gray-400 text-sm">-</span>
-                @endif
-              </td>
+             
             </tr>
           @empty
             <tr>
